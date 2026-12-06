@@ -188,9 +188,12 @@ find_latest_snapshot() {
 }
 
 # Size in bytes and file count of a snapshot's subdirectory, for the size trend.
+# The count leaves out .git/objects: when git packs its loose objects thousands of
+# files become one, the data is all there, and the count would warn for nothing.
+# A real loss inside .git still moves the size; one outside it moves both.
 snapshot_stats() {
     local dir="$1"
-    dest_run "if [ -d '$dir' ]; then du -sb '$dir' 2>/dev/null | cut -f1; find '$dir' -type f 2>/dev/null | wc -l; else echo 0; echo 0; fi" 2>/dev/null
+    dest_run "if [ -d '$dir' ]; then du -sb '$dir' 2>/dev/null | cut -f1; find '$dir' -type f -not -path '*/.git/objects/*' 2>/dev/null | wc -l; else echo 0; echo 0; fi" 2>/dev/null
 }
 
 backup_one_path() {

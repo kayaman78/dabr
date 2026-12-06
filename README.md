@@ -128,7 +128,7 @@ If you would rather leave them out entirely, add them to `EXCLUDE_PATTERNS`.
 | rsync exit code | transfer failures. Codes **23** and **24** (files vanished or changed mid-copy) are reported as WARN, not ERROR — they are normal on a live system |
 | Non-empty snapshot | a path that resolved to nothing, or a destination that silently rejected the write |
 | Size trend | a source that shrank by more than `SIZE_DROP_WARN`% — a wiped directory, a failed mount |
-| File count trend | a drop of more than `FILE_DROP_WARN`% — catches many small files disappearing, which a size check alone can miss |
+| File count trend | a drop of more than `FILE_DROP_WARN`% — catches many small files disappearing, which a size check alone can miss. Files under `.git/objects` are not counted: `git gc` packing loose objects is not a loss |
 
 A WARN keeps the snapshot and continues. An ERROR sets the global status,
 marks the email subject, and makes the script exit non-zero so KCR sees it.
